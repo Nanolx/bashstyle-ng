@@ -132,7 +132,7 @@ function pre_prompt {
 
 newPWD="${PWD}"
 
-let promptsize=$(echo -n "--( $(whoami) @ ${host} )--( ${PWD} )-----" | wc -c | tr -d " ")
+let promptsize=$(echo -n "--( $(whoami) @ ${host} )--( ${PWD} )-----" | wc -L | tr -d " ")
 
 if check bt ${_show_editmode}; then
     _prompt_prefix=' '
