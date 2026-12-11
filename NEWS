@@ -9,6 +9,34 @@ between.  For more detailed information see the git log.
 11.6 (2026ddmm) "Wuhu Island"
 =============================
 
+   • Bug Fixes
+
+        − #317: fix broken line wraps in default configuration by
+          removing ‘-J’ flag from ‘less’ options, as it can't be used in
+          conjunction with other applied flags.
+
+        − #318: ensure ‘showuser’ does not break ‘PS1’ lenght
+          calculation (code-review by Mistral).
+
+        − #319: ‘Equinox’ prompt is now robust against non-latin
+          languages, e.g.  no more wrongly calulated prompt lengths when
+          commands, git branch or ‘PWD’ contain non-latin characters
+          with length greater than 1 byte each (code-review by Mistral).
+
+        − #320: force ‘LANG=C’ for ‘date’ in ‘Equinox’ prompt, ensuring
+          the prompt is always drawn correctly (brought to my attention
+          by ‘kmscon’ which does not set ‘LANG’ or ‘LC_ALL’ at all).
+
+        − #321: ‘remember_last_command’ is now robust against non-latin
+          languages, e.g.  no more wrongly string lengths when command
+          contains non-latin characters with length greater than 1 byte
+          each (code-review by Mistral).
+
+        − #322: ‘Ayoli’ prompt is now robust against non-latin
+          languages, e.g.  no more wrongly calulated prompt lengths when
+          ‘PWD’ contains non-latin characters with length greater than 1
+          byte each (code-review by Mistral).
+
    • Misc.  Changes
 
         − when using ‘lsd’ instead of ‘ls’ apply same default flags
@@ -19,6 +47,8 @@ between.  For more detailed information see the git log.
 
         − ‘lscd’ no longer enforces running default ‘ls’, used ‘lsd’, if
           user preferes that.
+
+        − ‘colorshell’ no longer needlessly modifies ‘PS0’.
 
 11.5 (20260925) "Dagda"
 =======================

@@ -11,6 +11,34 @@ Each release lists incompatible changes at its top.
 
 @heading 11.6 (2026ddmm) ``Wuhu Island``
 @itemize @bullet
+@item Bug Fixes
+@itemize @minus
+
+@item #317: fix broken line wraps in default configuration by removing @code{-J}
+flag from @code{less} options, as it can't be used in conjunction with other
+applied flags.
+
+@item #318: ensure @code{showuser} does not break @code{PS1} lenght calculation
+(code-review by Mistral).
+
+@item #319: @code{Equinox} prompt is now robust against non-latin languages, e.g.
+no more wrongly calulated prompt lengths when commands, git branch or @code{PWD}
+contain non-latin characters with length greater than 1 byte each (code-review
+by Mistral).
+
+@item #320: force @code{LANG=C} for @code{date} in @code{Equinox} prompt, ensuring
+the prompt is always drawn correctly (brought to my attention by @code{kmscon} which
+does not set @code{LANG} or @code{LC_ALL} at all).
+
+@item #321: @code{remember_last_command} is now robust against non-latin languages,
+e.g. no more wrongly string lengths when command contains non-latin characters with
+length greater than 1 byte each (code-review by Mistral).
+
+@item #322: @code{Ayoli} prompt is now robust against non-latin languages, e.g.
+no more wrongly calulated prompt lengths when @code{PWD} contains non-latin
+characters with length greater than 1 byte each (code-review by Mistral).
+@end itemize
+
 @item Misc. Changes
 @itemize @minus
 
@@ -23,6 +51,7 @@ compat.
 @item @code{lscd} no longer enforces running default @code{ls}, used @code{lsd},
 if user preferes that.
 
+@item @code{colorshell} no longer needlessly modifies @code{PS0}.
 @end itemize
 @end itemize
 
