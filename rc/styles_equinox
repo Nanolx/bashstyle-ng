@@ -104,7 +104,7 @@ _equinox_git () {
     _branch=$(gitkit branch)
     _revision=$(gitkit revision)
     _action=$(gitkit action)
-    let _fill=$((29 - ${_equinox_git_base_len} - ${#_branch} - ${#_revision} - ${#_action}))
+    let _fill=$((29 - ${_equinox_git_base_len} - $(_w "${_branch}") - $(_w "${_revision}") - $(_w "${_action}")))
     if [ "${_fill}" -lt 0 ]; then
         _branch=${_branch:0:_fill}
     else
