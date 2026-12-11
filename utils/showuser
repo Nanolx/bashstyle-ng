@@ -22,9 +22,9 @@ case ${1} in
 
     *)
         if [ -t 1 ]; then
-            COLOR_ROOT="${ered}"
-            COLOR_USER="${ecolor_user}"
-            COLOR_RESET="\033[0m"
+            COLOR_ROOT="\001${ered}\002"
+            COLOR_USER="\001${ecolor_user}\002"
+            COLOR_RESET="\001\033[0m\002"
         else
             COLOR_ROOT=""
             COLOR_USER=""
