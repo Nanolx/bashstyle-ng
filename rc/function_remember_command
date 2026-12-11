@@ -23,23 +23,6 @@ lastcommand=""
 lastcommandprintable="                     "
 lastexit=0
 
-_w ()        { printf '%s' "$1" | wc -L; }
-
-_trunc_w () {
-    local s=$1 max=$2
-    if [[ $(_w "$s") -gt $max ]]; then
-        s=${s:0:max}
-        while [[ $(_w "$s") -gt $max ]]; do s=${s:0:${#s}-1}; done
-    fi
-    printf '%s' "$s"
-}
-
-_pad_w () {                      # rechts auf Display-Breite auffüllen
-    local w; w=$(_w "$1")
-    (( w < $2 )) && printf '%*s' "$(( $2 - w ))" ''
-    printf '%s' "$1"
-}
-
 bashstyle_remember_command () {
     local _lastexit=$?
     lastexit=${_lastexit}
