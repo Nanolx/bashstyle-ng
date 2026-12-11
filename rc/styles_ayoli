@@ -17,7 +17,7 @@ host=${HOSTNAME/.*}
 function pre_prompt {
 
 newPWD="${PWD}"
-let promptsize=$(echo -n "${_prompt_prefix}--( $(whoami) @ $host ee, dd mmm yy )--( ${PWD} )--" | wc -c | tr -d " ")
+let promptsize=$(echo -n "${_prompt_prefix}--( $(whoami) @ $host ee, dd mmm yy )--( ${PWD} )--" | wc -L | tr -d " ")
 
 let fillsize=${COLUMNS}-${promptsize}
 
