@@ -10,7 +10,6 @@
 #########################################################
 
 bashstyle_colorshell () {
-    [[ ${BSNG_BASHVER} -ge 44  && -z "${OLD_PS0}" ]] && OLD_PS0="${PS0}"
     [[ -z "${OLD_PS1}" ]] && OLD_PS1="${PS1}"
     [[ -z "${OLD_PS2}" ]] && OLD_PS2="${PS2}"
     [[ -z "${OLD_PS3}" ]] && OLD_PS3="${PS3}"
@@ -23,9 +22,7 @@ bashstyle_colorshell () {
     else    randomcolor=$(random -r 0 6)
     fi
 
-    cmd_text_colour='\[`tput setaf ${randomcolor}`\]'
-
-    [[ ${BSNG_BASHVER} -ge 44 ]] && PS0="${OLD_PS0}${cmd_text_colour}"
+    cmd_text_colour="\[\`tput setaf ${randomcolor}\`\]"
     PS1="${OLD_PS1}${cmd_text_colour}"
     PS2="${OLD_PS2}${cmd_text_colour}"
     PS3="${OLD_PS3}${cmd_text_colour}"
