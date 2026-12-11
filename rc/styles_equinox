@@ -106,7 +106,7 @@ _equinox_git () {
     _action=$(gitkit action)
     let _fill=$((29 - ${_equinox_git_base_len} - ${#_branch} - ${#_revision} - ${#_action}))
     if [ "${_fill}" -lt 0 ]; then
-        _branch=${branch:0:_fill}
+        _branch=${_branch:0:_fill}
     else
         git_fill=" "
         while [ "${_fill}" -gt "0" ]
@@ -148,13 +148,14 @@ do
     let fillsize=${fillsize}-1
 done
 
+_rs=$'\001'; _re=$'\002'
 if [ "${fillsize}" -lt "0" ]
 then
     let cutt=${trunc_length}-${fillsize}
     xPWD="${trunc_symbol}${PWD:${cutt}}"
-    newPWD="${xPWD//\//${ecolor_separator}${dirchar}${ecolor_wdir}}"
+    newPWD="${xPWD//\//${_rs}${ecolor_separator}${_re}${dirchar}${_rs}${ecolor_wdir}${_re}}"
 else
-    newPWD="${PWD//\//${ecolor_separator}${dirchar}${ecolor_wdir}}"
+    newPWD="${PWD//\//${_rs}${ecolor_separator}${_re}${dirchar}${_rs}${ecolor_wdir}${_re}}"
 fi
 
 _newPWD () {
