@@ -13,16 +13,25 @@
 export TEXTDOMAIN="bashstyle-rc"
 REVERSE_NAME=0
 SORT_MODE=DEFAULT
+MV_OPT=""
 
 rename_files () {
     local reverse="$1"
     local count_now=1
-    local files=()
+    local -a files=()
+    local -a mv_opts=()
+    local tmp_dir num new_name ext image count_max count_len
 
-    mkdir -p "${directory}/tmp"
+    [[ "${MV_OPT}" == "-v" ]] && mv_opts=(-v)
 
-    [[ "$MV_OPT" == "-v" ]] && \
-        echo -e "$(eval_gettext "\n\n >> renaming files using temporary directory \"${directory}/tmp\" \n\n")"
+    tmp_dir="$(mktemp -d "${directory}/.batchrename.XXXXXX")" || {
+        echo "$(eval_gettext "cannot create temporary directory in \"${directory}\"")" >&2
+        return 1
+    }
+    trap 'rm -rf "${tmp_dir}"' EXIT
+
+    [[ "${MV_OPT}" == "-v" ]] && \
+        echo -e "$(eval_gettext "\n\n >> renaming files using temporary directory \"${tmp_dir}\" \n\n")"
 
     while IFS= read -r -d '' file; do
         files+=("$file")
@@ -36,29 +45,37 @@ rename_files () {
         esac
     )
 
-    local count_max=${#files[@]}
-    local count_len=${#count_max}
+    count_max=${#files[@]}
+    (( count_max == 0 )) && { rm -rf "${tmp_dir}"; trap - EXIT; return 0; }
+    count_len=${#count_max}
 
     for image in "${files[@]}"; do
-        local num
         num=$(printf "%0${count_len}d" "$count_now")
 
-        local new_name
-        if [[ "$reverse" -eq 1 ]]; then
-            new_name="${num}-${prefix}.${image##*.}"
+        if [[ "${image##*/}" == *.* && "${image##*/}" != .* ]]; then
+            ext=".${image##*.}"
+        elif [[ "${image##*/}" == ?*.* ]]; then
+            ext=".${image##*.}"
         else
-            new_name="${prefix}-${num}.${image##*.}"
+            ext=""
         fi
 
-        mv $MV_OPT "$image" "${directory}/tmp/${new_name}"
+        if [[ "$reverse" -eq 1 ]]; then
+            new_name="${num}-${prefix}${ext}"
+        else
+            new_name="${prefix}-${num}${ext}"
+        fi
+
+        mv "${mv_opts[@]}" "$image" "${tmp_dir}/${new_name}" || return 1
         count_now=$((count_now + 1))
     done
 
-    [[ "$MV_OPT" == "-v" ]] && \
+    [[ "${MV_OPT}" == "-v" ]] && \
         echo -e "$(eval_gettext "\n\n >> moving files into destination directory \"${directory}\" \n\n")"
 
-    find "${directory}/tmp" -maxdepth 1 -type f -exec mv $MV_OPT {} "${directory}/" \;
-    rmdir "${directory}/tmp"
+    find "${tmp_dir}" -maxdepth 1 -type f -exec mv "${mv_opts[@]}" {} "${directory}/" \;
+    rm -rf "${tmp_dir}"
+    trap - EXIT
 }
 
 _help () {
@@ -76,6 +93,7 @@ _help () {
         -o "$(eval_gettext "directory:/home/test/mypictures|directory containing files")"\
         -o "$(eval_gettext "prefix:MyPictures2016|NAME part of the NNN-NAME.SUFFIX scheme")"
 }
+
 while [[ $# -gt 0 ]]; do
     case "$1" in
         v | verbose | -v | --verbose)
@@ -92,10 +110,10 @@ while [[ $# -gt 0 ]]; do
                 d- ) SORT_MODE=DATE_DESCENDING ;;
                 n+ ) SORT_MODE=NAME_ASCENDING ;;
                 n- ) SORT_MODE=NAME_DESCENDING ;;
-                *  ) echo "$(eval_gettext unknown sort mode:)" ${2}
+                *  ) echo "$(eval_gettext "unknown sort mode:")" "${2}"
                     _help
                     exit 1
-                ;;
+                    ;;
             esac
             shift 2
             ;;
@@ -114,10 +132,15 @@ directory="${1}"
 prefix="${2}"
 
 if [[ ! -d "${directory}" ]]; then
-    echo "$(eval_gettext "directory \"\${directory}\" does not exist!")"
+    echo "$(eval_gettext "directory \"${directory}\" does not exist!")"
     exit 1
 elif [[ ! -w "${directory}" ]]; then
-    echo "$(eval_gettext "directory \"\${directory}\" is not writeable!")"
+    echo "$(eval_gettext "directory \"${directory}\" is not writeable!")"
+    exit 1
+fi
+
+if [[ "${prefix}" == */* ]]; then
+    echo "$(eval_gettext "prefix must not contain slashes!")" >&2
     exit 1
 fi
 
