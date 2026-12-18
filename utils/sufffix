@@ -12,34 +12,59 @@
 . gettext.sh
 export TEXTDOMAIN="bashstyle-rc"
 
-case ${1} in
-    v | verbose )
-        MV_OPT="-v"
-        shift
-    ;;
-esac
+MV_OPT=""
+declare -a mv_opts=()
 
-case ${@} in
-    "" | -h | --help )
-        bashstyle-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
-            -l "GNU GPL v3" -n "sufffix" -s "$(eval_gettext "fix suffix for files")"\
-            -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
-            -o "$(eval_gettext "v:|verbose output")"\
-            -o "$(eval_gettext "files:myfile.txt|file(s) to fix the suffix")"
-    ;;
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        v | verbose | -v | --verbose)
+            MV_OPT="-v"
+            mv_opts=(-v)
+            shift
+            ;;
+        -h | --help)
+            bashstyle-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+                -l "GNU GPL v3" -n "sufffix" -s "$(eval_gettext "fix suffix for files")"\
+                -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
+                -o "$(eval_gettext "v:|verbose output")"\
+                -o "$(eval_gettext "files:myfile.txt|file(s) to fix the suffix")"
+            exit 0
+            ;;
+        *)
+            break
+            ;;
+    esac
+done
 
-    * )
-        for image in "${@}"; do
-            if [[ -f "${image}" ]]; then
-                baseimg=${image%.*}
+if [[ $# -eq 0 ]]; then
+    bashstyle-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        -l "GNU GPL v3" -n "sufffix" -s "$(eval_gettext "fix suffix for files")"\
+        -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
+        -o "$(eval_gettext "v:|verbose output")"\
+        -o "$(eval_gettext "files:myfile.txt|file(s) to fix the suffix")"
+    exit 1
+fi
 
-                mime_type=$(file --brief --mime-type "$image")
-                suffix=$(awk -v mime="$mime_type" '$1 == mime {print $2; exit}' /etc/mime.types)
+for image in "$@"; do
+    [[ -f "${image}" ]] || continue
 
-                if [[ "${image}" != "${baseimg}.${suffix}" && -n "${suffix}" ]]; then
-                    mv ${MV_OPT} "${image}" "${baseimg}.${suffix}"
-                fi
-            fi
-        done
-    ;;
-esac
+    baseimg="${image%.*}"
+    [[ "${image}" == .* && "${image}" != */.* ]] && baseimg="${image}"
+    [[ "${image##*/}" == *.* ]] || baseimg="${image}"
+
+    mime_type=$(file --brief --mime-type -- "${image}") || continue
+    suffix=$(awk -v mime="${mime_type}" '$1 == mime {print $2; exit}' /etc/mime.types)
+
+    [[ -n "${suffix}" ]] || continue
+
+    target="${baseimg}.${suffix}"
+    [[ "${image}" == "${target}" ]] && continue
+
+    if [[ -e "${target}" ]]; then
+        echo "$(eval_gettext "target file \"${target}\" already exists, skipping \"${image}\"")" >&2
+        continue
+    fi
+
+    mv "${mv_opts[@]}" -- "${image}" "${target}" || \
+        echo "$(eval_gettext "failed to rename \"${image}\"")" >&2
+done
