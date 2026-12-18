@@ -109,7 +109,7 @@ _equinox_git () {
         _branch=${_branch:0:_fill}
     else
         git_fill=" "
-        while [ "${_fill}" -gt "0" ]
+        while [ "${_fill}" -gt 0 ]
         do
             git_fill="${git_fill} "
             let _fill=${_fill}-1
