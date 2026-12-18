@@ -12,15 +12,17 @@
 . gettext.sh
 export TEXTDOMAIN="bashstyle-rc"
 
-TMPFILE="/run/user/${UID}/randomfile"
+HISTORY_FILE="${HOME}/.randomhistory"
+TMPDIR_SAFE="$(mktemp -d /tmp/randomfile.XXXXXX)"
+trap 'rm -rf "${TMPDIR_SAFE}"' EXIT
 
 _randomfunc() {
-    local command=()
+    local -a command=()
     local zero_delimiter=false
 
     if (( $# < 2 )) || [[ ! "$*" =~ [[:space:]]--[[:space:]] ]]; then
         echo "invalid syntax" >&2
-        exit 1
+        return 1
     fi
 
     if [[ "$1" == "_zero_" ]]; then
@@ -34,9 +36,9 @@ _randomfunc() {
     done
     shift
 
-    local files=()
+    local -a files=()
     if (( $# == 0 )); then
-        files=(*)
+        mapfile -d '' files < <(find . -maxdepth 1 -type f -print0)
     else
         files=("$@")
     fi
@@ -47,19 +49,15 @@ _randomfunc() {
 
     case "${command[0]}" in
         _repeat_)
-            echo "${randomfile}" >> /tmp/"${TMPFILE}"
+            echo "${randomfile}" >> "${TMPDIR_SAFE}/history"
             ;;
         _print_)
-            echo "${randomfile}" | tee -a "${HOME}/.randomhistory"
+            echo "${randomfile}" | tee -a "${HISTORY_FILE}"
             ;;
         *)
-            echo "${randomfile}" >> "${HOME}/.randomhistory"
-            if [ "$zero_delimiter" = true ]; then
-                "${command[@]}" "${randomfile}"
-            else
-                "${command[@]}" "${randomfile}"
-            fi
-        ;;
+            echo "${randomfile}" >> "${HISTORY_FILE}"
+            "${command[@]}" "${randomfile}"
+            ;;
     esac
 }
 
@@ -96,55 +94,54 @@ case "$1" in
     ;;
 
     -f | --first)
-        if [[ -f "${HOME}/.randomhistory" ]]; then
-            sed -n '1p' "${HOME}/.randomhistory"
+        if [[ -f "${HISTORY_FILE}" ]]; then
+            sed -n '1p' "${HISTORY_FILE}"
         else
             echo $"no 'randomfile' history available" >&2
         fi
     ;;
 
     -L | --last)
-        if [[ -f "${HOME}/.randomhistory" ]]; then
-            sed -n '$p' "${HOME}/.randomhistory"
+        if [[ -f "${HISTORY_FILE}" ]]; then
+            sed -n '$p' "${HISTORY_FILE}"
         else
-            echo 4"no 'randomfile' history available" >&2
+            echo $"no 'randomfile' history available" >&2
         fi
     ;;
 
     -i | --item)
-        if [[ -f "${HOME}/.randomhistory" ]]; then
-            sed -n "${2}p" "${HOME}/.randomhistory"
+        if [[ -f "${HISTORY_FILE}" ]]; then
+            sed -n "${2}p" "${HISTORY_FILE}"
         else
             echo $"no 'randomfile' history available" >&2
         fi
     ;;
 
     -l | --length)
-        if [[ -f "${HOME}/.randomhistory" ]]; then
-            wc -l < "${HOME}/.randomhistory"
+        if [[ -f "${HISTORY_FILE}" ]]; then
+            wc -l < "${HISTORY_FILE}"
         else
             echo $"no 'randomfile' history available" >&2
         fi
     ;;
 
     -c | --clear)
-        rm -f "${HOME}/.randomhistory"
+        rm -f "${HISTORY_FILE}"
     ;;
 
     -n | --count)
         shift
-        local count=$1
+        count=$1
         shift
 
-        rm /tmp/randomtmp
+        rm -f "${TMPDIR_SAFE}/history"
 
         while (( count > 0 )); do
             _randomfunc _repeat_ -- "$@"
             (( count-- ))
         done
 
-        sort /tmp/randomtmp | uniq -c | sort -rn | head -n 10
-        rm -f /tmp/randomtmp
+        sort "${TMPDIR_SAFE}/history" | uniq -c | sort -rn | head -n 10
     ;;
 
     -p | --print)
