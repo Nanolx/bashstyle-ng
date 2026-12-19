@@ -56,8 +56,8 @@ _trunc_w () {
 
 _pad_w () {                      # rechts auf Display-Breite auffüllen
     local w; w=$(_w "$1")
-    (( w < $2 )) && printf '%*s' "$(( $2 - w ))" ''
     printf '%s' "$1"
+    (( w < $2 )) && printf '%*s' "$(( $2 - w ))" ''
 }
 
 # start logging
