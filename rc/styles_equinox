@@ -30,7 +30,7 @@ _equinox_sysload_pos=${counter}
 
 _equinox_systemload () {
     echo -en "\033[${_equinox_sysload_pos};$((COLUMNS-29))H"
-    echo -en "${ecolor_separator}(${ecolor_font} system-load: $(systemkit load1)${ecolor_separator} )────────┤"
+    echo -en "${ecolor_separator}(${ecolor_font} system-load: $(promptkit load1)${ecolor_separator} )────────┤"
 }
 
 fi
@@ -42,7 +42,7 @@ _equinox_cpuload_pos=${counter}
 
 _equinox_cpuload () {
     echo -en "\033[${_equinox_cpuload_pos};$((COLUMNS-29))H"
-    echo -en "${ecolor_separator}(${ecolor_font} cpu-load: $(systemkit cpuload)${ecolor_separator} )────────────┤"
+    echo -en "${ecolor_separator}(${ecolor_font} cpu-load: $(promptkit cpuload)${ecolor_separator} )────────────┤"
 }
 
 fi
@@ -54,7 +54,7 @@ _equinox_ram_pos=${counter}
 
 _equinox_ram () {
     echo -en "\033[${_equinox_ram_pos};$((COLUMNS-29))H"
-    echo -en "${ecolor_separator}(${ecolor_font} ram: ${ecolor_separator}$(systemkit usedram)m${ecolor_font} / ${ecolor_separator}$(systemkit freeram)m )─────┤"
+    echo -en "${ecolor_separator}(${ecolor_font} ram: ${ecolor_separator}$(promptkit usedram)m${ecolor_font} / ${ecolor_separator}$(promptkit freeram)m )─────┤"
 }
 
 fi
@@ -66,7 +66,7 @@ _equinox_proc_pos=${counter}
 
 _equinox_proc () {
     echo -en "\033[${_equinox_proc_pos};$((COLUMNS-29))H"
-    echo -en "${ecolor_separator}(${ecolor_font} processes:${ecolor_ps} $(systemkit processes) ${ecolor_separator})──────────┤"
+    echo -en "${ecolor_separator}(${ecolor_font} processes:${ecolor_ps} $(promptkit processes) ${ecolor_separator})──────────┤"
 }
 
 fi
@@ -101,9 +101,9 @@ _equinox_git_pos=${counter}
 
 _equinox_git () {
     echo -en "\033[${_equinox_git_pos};$((COLUMNS-29))H"
-    _branch=$(gitkit branch)
-    _revision=$(gitkit revision)
-    _action=$(gitkit action)
+    _branch=$(promptkit branch)
+    _revision=$(promptkit revision)
+    _action=$(promptkit action)
     let _fill=$((29 - ${_equinox_git_base_len} - $(_w "${_branch}") - $(_w "${_revision}") - $(_w "${_action}")))
     if [ "${_fill}" -lt 0 ]; then
         _branch=${_branch:0:_fill}
@@ -134,7 +134,7 @@ newPWD="${PWD}"
 
 let promptsize=$(echo -n "--( $(whoami) @ ${host} )--( ${PWD} )-----" | wc -L | tr -d " ")
 
-if check bt ${_show_editmode}; then
+if is_true ${_show_editmode}; then
     _prompt_prefix=' '
     let fillsize=COLUMNS-${promptsize}-1
 else
@@ -203,9 +203,9 @@ PS1="\[\033[\${prompt_line};0H\]\n\
 ${color_separator}\${_prompt_prefix}┌─( ${color_user}\u ${color_font}@ ${color_host}\h \
 ${color_separator})─\${fill}─( ${color_wdir}\$(_newPWD)\
 ${color_separator} )────┘\n\
-${color_separator}└─(${color_uptime} uptime: \$(systemkit uptime)\
+${color_separator}└─(${color_uptime} uptime: \$(promptkit uptime)\
 ${color_font} :${EQUINOX_1_COLOR}\$(EQUINOX_1)${color_font} \
-\$(showuser) ${color_separator})·>${color_font} "
+\$(promptkit showuser) ${color_separator})·>${color_font} "
 
 else
 
@@ -214,7 +214,7 @@ ${color_separator}\${_prompt_prefix}┌─( ${color_user}\u ${color_font}@ ${col
 ${color_separator})─\${fill}─( ${color_wdir}\$(_newPWD)\
 ${color_separator} )────┘\n\
 ${color_separator}└─(${EQUINOX_1_COLOR}\$(EQUINOX_1)${color_font} \
-\$(showuser) ${color_separator})·>${color_font} "
+\$(promptkit showuser) ${color_separator})·>${color_font} "
 
 fi
 

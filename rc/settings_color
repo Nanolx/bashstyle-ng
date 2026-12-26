@@ -108,7 +108,7 @@ else
     esilver="\033[${style};38;5;245m"
 fi
 
-if bt ${BSNG_TERMINAL_DARK}; then
+if is_true ${BSNG_TERMINAL_DARK}; then
     black=${white}
     eblack=${ewhite}
 else

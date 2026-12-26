@@ -21,7 +21,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
     exec 9>>"${LK_FILE}"
     flock -x 9 || return 1
 
-    if bt "$(ini_get auto_indent)"; then
+    if is_true "$(ini_get auto_indent)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Auto-Indention "$(eval_gettext "On")"
         rc_add "set autoindent"
     else
@@ -29,7 +29,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset autoindent"
     fi
 
-    if bt "$(ini_get nano_backup)"; then
+    if is_true "$(ini_get nano_backup)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Autosave "$(eval_gettext "On")"
         rc_add "set backup"
     else
@@ -37,7 +37,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset backup"
     fi
 
-    if bt "$(ini_get bold_text)"; then
+    if is_true "$(ini_get bold_text)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Bold-Text "$(eval_gettext "On")"
         rc_add "set boldtext"
     else
@@ -45,7 +45,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset boldtext"
     fi
 
-    if bt "$(ini_get case_sensitive)"; then
+    if is_true "$(ini_get case_sensitive)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Case-Sensitive "$(eval_gettext "On")"
         rc_add "set casesensitive"
     else
@@ -53,7 +53,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset casesensitive"
     fi
 
-    if bt "$(ini_get show_position)"; then
+    if is_true "$(ini_get show_position)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Show-Position "$(eval_gettext "On")"
         rc_add "set constantshow"
     else
@@ -61,7 +61,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset constantshow"
     fi
 
-    if bt "$(ini_get empty_space)"; then
+    if is_true "$(ini_get empty_space)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" More-Space "$(eval_gettext "On")"
         rc_add "unset emptyline"
     else
@@ -69,7 +69,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "set emptylines"
     fi
 
-    if bt "$(ini_get hide_help)"; then
+    if is_true "$(ini_get hide_help)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" No-Help "$(eval_gettext "On")"
         rc_add "set nohelp"
     else
@@ -77,7 +77,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset nohelp"
     fi
 
-    if bt "$(ini_get history)"; then
+    if is_true "$(ini_get history)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" History Log: "$(eval_gettext "On")"
         rc_add "set historylog"
     else
@@ -85,7 +85,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset historylog"
     fi
 
-    if bt "$(ini_get rebind_delete)"; then
+    if is_true "$(ini_get rebind_delete)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Rebind Delete: "$(eval_gettext "On")"
         rc_add "set rebinddelete"
     else
@@ -93,7 +93,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset rebinddelete"
     fi
 
-    if bt "$(ini_get enable_mouse)"; then
+    if is_true "$(ini_get enable_mouse)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Enable Mouse: "$(eval_gettext "On")"
         rc_add "set mouse"
     else
@@ -101,14 +101,14 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset mouse"
     fi
 
-    if bt "$(ini_get no_wrap)"; then
+    if is_true "$(ini_get no_wrap)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" No Wrap "$(eval_gettext "On")"
         rc_add "set nowrap"
     else
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" No Wrap "$(eval_gettext "Off")"
     fi
 
-    if bt "$(ini_get log_position)"; then
+    if is_true "$(ini_get log_position)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Log Position "$(eval_gettext "On")"
         rc_add "set positionlog"
     else
@@ -119,7 +119,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
     dbg_msg "$(eval_gettext "NanoCFG Setting:")" Tab Width "$(ini_get tab_size)"
     rc_add "set tabsize $(ini_get tab_size)"
 
-    if bt "$(ini_get tab_to_spaces)"; then
+    if is_true "$(ini_get tab_to_spaces)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Tab to spaces "$(eval_gettext "On")"
         rc_add "set tabstospaces"
     else
@@ -127,7 +127,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset tabstospaces"
     fi
 
-    if bt "$(ini_get line_numbers)"; then
+    if is_true "$(ini_get line_numbers)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Line Numbers "$(eval_gettext "On")"
         rc_add "set linenumbers"
     else
@@ -142,7 +142,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Guide Stripe "$(eval_gettext "Off")"
     fi
 
-    if bt "$(ini_get use_minibar)"; then
+    if is_true "$(ini_get use_minibar)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Minibar "$(eval_gettext "On")"
         rc_add "set minibar"
     else
@@ -150,7 +150,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset minibar"
     fi
 
-    if bt "$(ini_get smart_home)"; then
+    if is_true "$(ini_get smart_home)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Smart Home Key "$(eval_gettext "On")"
         rc_add "set smarthome"
     else
@@ -158,7 +158,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset smarthome"
     fi
 
-    if bt "$(ini_get indicator)"; then
+    if is_true "$(ini_get indicator)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Indicator "$(eval_gettext "On")"
         rc_add "set indicator"
     else
@@ -166,7 +166,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset indicator"
     fi
 
-    if bt "$(ini_get save_onexit)"; then
+    if is_true "$(ini_get save_onexit)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" auto save on exit "$(eval_gettext "On")"
         rc_add "set saveonexit"
     else
@@ -174,7 +174,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset saveonexit"
     fi
 
-    if bt "$(ini_get trim_blanks)"; then
+    if is_true "$(ini_get trim_blanks)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" trim blanks "$(eval_gettext "On")"
         rc_add "set trimblanks"
     else
@@ -182,7 +182,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         rc_add "unset trimblanks"
     fi
 
-    if bt "$(ini_get set_uicolors)"; then
+    if is_true "$(ini_get set_uicolors)"; then
         for uipart in function key status title number error selected stripe number mini; do
             uipart_color="$(ini_get ${uipart}_color_fg),$(ini_get ${uipart}_color_bg)"
             dbg_msg "$(eval_gettext "NanoCFG Setting:")" UI Color "${uipart}": "${uipart_color}"
@@ -192,7 +192,7 @@ if (( "${#bsng_nanorc[@]}" == 0 )); then
         unset uipart_color uipart
     fi
 
-    if bt "$(ini_get syntax_highlight)"; then
+    if is_true "$(ini_get syntax_highlight)"; then
         dbg_msg "$(eval_gettext "NanoCFG Setting:")" Colors "$(eval_gettext "On")"
         for file in /usr/share/nano/*.nanorc; \
             do rc_add "include \"$file\""; \

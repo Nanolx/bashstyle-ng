@@ -47,7 +47,7 @@ bashstyle_history () {
     esac
 }
 
-if bt "$(ini_get history_isolate)"; then
+if is_true "$(ini_get history_isolate)"; then
     dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" "$(eval_gettext "History Isolation")" "$(eval_gettext "On")"
     dbg_log unset HISTFILE
     dbg_log set +o history

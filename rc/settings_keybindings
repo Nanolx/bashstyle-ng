@@ -80,7 +80,7 @@ if (( "${#bsng_keybindingsrc[@]}" == 0 )); then
 
     done
 
-    if check P "plocate" "key bindings" &>/dev/null; then
+    if prog_exists "plocate" "key bindings" &>/dev/null; then
         for key in plocate plocate_file; do
             keybindings_setter "$(ini_get $key)" "${key//_/-}"
         done

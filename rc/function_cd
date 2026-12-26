@@ -25,7 +25,7 @@ bashstyle-cd () {
         builtin cd -- "${go_dir}" &>/dev/null || return 1
     elif [[ -z "${go_dir}" ]]; then
         builtin cd &>/dev/null || return 1
-    elif bt "$(ini_get customcd_mkdir)"; then
+    elif is_true "$(ini_get customcd_mkdir)"; then
         xdir=$(dirname "${go_dir}")
         if [[ -w "${xdir}" ]]; then
             mkdir -p "${go_dir}" &>/dev/null
@@ -47,7 +47,7 @@ bashstyle-cd () {
             echo -e "\n\n${ccolor_banner} $(eval_gettext " ++ content of directory:") »$(basename "${PWD}")«\n"
         fi
 
-        items=$(systemkit countvisibleitems)
+        items=$(promptkit countvisibleitems)
 
         if [[ ${items} -gt 35 ]]; then
             if [[ "${BSNG_LSCD}" == "True" ]]; then
@@ -70,21 +70,21 @@ bashstyle-cd () {
     echo "${PWD}" > "${HOME}/.lastpwd"
 }
 
-if bt "$(ini_get use_treecd)"; then
+if is_true "$(ini_get use_treecd)"; then
     if command -v tree >/dev/null; then
         dbg_log alias cd=bashstyle-cd
         dbg_log export BSNG_TREECD=True
         dbg_log export BSNG_TREECD_OPTS="$(ini_get treecd_opts)"
-        bf "$(ini_get enable_colors)" && dbg_log export BSNG_TREECD_OPTS="${BSNG_TREECD_OPTS} -n"
+        is_false "$(ini_get enable_colors)" && dbg_log export BSNG_TREECD_OPTS="${BSNG_TREECD_OPTS} -n"
         dbg_msg "$(eval_gettext "using treecd wrapper for cd")"
     else    dbg_msg "$(eval_gettext "tree not found, not using treecd as cd replacement")"
     fi
 fi
 
-if bt "$(ini_get use_lscd)"; then
+if is_true "$(ini_get use_lscd)"; then
     dbg_log alias cd=bashstyle-cd
     dbg_log export BSNG_LSCD=True
     dbg_log export BSNG_LSCD_OPTS="$(ini_get lscd_opts)"
-    bf "$(ini_get enable_colors)" && dbg_log export BSNG_LSCD_OPTS="${BSNG_LSCD_OPTS} --color=no"
+    is_false "$(ini_get enable_colors)" && dbg_log export BSNG_LSCD_OPTS="${BSNG_LSCD_OPTS} --color=no"
     dbg_msg "$(eval_gettext "using lscd wrapper for cd")"
 fi

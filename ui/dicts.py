@@ -348,67 +348,67 @@ notebook_pages_doc = {
 # Custom Prompt Builder
 
 counters_p_c = {
-    1: "\\$(systemkit countoverallfiles)",
-    2: "\\$(systemkit countvisiblefiles)",
+    1: "\\$(promptkit countoverallfiles)",
+    2: "\\$(promptkit countvisiblefiles)",
 }
 
 counters_ps1 = {
-    1: "\\$(systemkit countoverallfiles)",
-    2: "\\$(systemkit countvisiblefiles)",
+    1: "\\$(promptkit countoverallfiles)",
+    2: "\\$(promptkit countvisiblefiles)",
 }
 
 load_getters_p_c = {
-    1: "$(systemkit load1)",
-    2: "$(systemkit load5)",
-    3: "$(systemkit load15)",
+    1: "$(promptkit load1)",
+    2: "$(promptkit load5)",
+    3: "$(promptkit load15)",
 }
 
 load_getters_ps1 = {
-    1: "\\$(systemkit load1)",
-    2: "\\$(systemkit load5)",
-    3: "\\$(systemkit load15)",
+    1: "\\$(promptkit load1)",
+    2: "\\$(promptkit load5)",
+    3: "\\$(promptkit load15)",
 }
 
 memory_getters_p_c = {
-    1: "$(systemkit usedram)",
-    2: "$(systemkit freeram)",
-    3: "$(systemkit usedram%)",
-    4: "$(systemkit freeram%)",
+    1: "$(promptkit usedram)",
+    2: "$(promptkit freeram)",
+    3: "$(promptkit usedram%)",
+    4: "$(promptkit freeram%)",
 }
 
 memory_getters_ps1 = {
-    1: "\\$(systemkit usedram)",
-    2: "\\$(systemkit freeram)",
-    3: "\\$(systemkit usedram%)",
-    4: "\\$(systemkit freeram%)",
+    1: "\\$(promptkit usedram)",
+    2: "\\$(promptkit freeram)",
+    3: "\\$(promptkit usedram%)",
+    4: "\\$(promptkit freeram%)",
  }
 
 space_getters_p_c = {
-    1: "$(systemkit usedspace <device>)",
-    2: "$(systemkit freespace <device>)",
-    3: "$(systemkit usedspace% <device>)",
-    4: "$(systemkit freespace% <device>)",
+    1: "$(promptkit usedspace <device>)",
+    2: "$(promptkit freespace <device>)",
+    3: "$(promptkit usedspace% <device>)",
+    4: "$(promptkit freespace% <device>)",
  }
 
 space_getters_ps1 = {
-    1: "\\$(systemkit usedspace <device>)",
-    2: "\\$(systemkit freespace <device>)",
-    3: "\\$(systemkit usedspace% <device>)",
-    4: "\\$(systemkit freespace% <device>)",
+    1: "\\$(promptkit usedspace <device>)",
+    2: "\\$(promptkit freespace <device>)",
+    3: "\\$(promptkit usedspace% <device>)",
+    4: "\\$(promptkit freespace% <device>)",
 }
 
-gitkit_getters_p_c = {
-    1: "\\$(gitkit branch)",
-    2: "\\$(gitkit revision)",
-    3: "\\$(gitkit action)",
-    4: "\\$(gitkit branch):\\$(gitkit revision):\\$(gitkit action)",
+promptkit_getters_p_c = {
+    1: "\\$(promptkit branch)",
+    2: "\\$(promptkit revision)",
+    3: "\\$(promptkit action)",
+    4: "\\$(promptkit branch):\\$(promptkit revision):\\$(promptkit action)",
 }
 
-gitkit_getters_ps1 = {
-    1: "$(gitkit branch)",
-    2: "$(gitkit revision)",
-    3: "$(gitkit action)",
-    4: "$(gitkit branch):$(gitkit revision):$(gitkit action)",
+promptkit_getters_ps1 = {
+    1: "$(promptkit branch)",
+    2: "$(promptkit revision)",
+    3: "$(promptkit action)",
+    4: "$(promptkit branch):$(promptkit revision):$(promptkit action)",
 }
 
 symbolic_colors_p_c = {

@@ -1,0 +1,299 @@
+#!/bin/bash
+#########################################################
+#                                                       #
+# This is BashStyle-NG                                  #
+#                                                       #
+# Licensed under GNU GENERAL PUBLIC LICENSE v3          #
+#                                                       #
+# Copyright Christopher Roy Bratušek                    #
+#                                                       #
+#########################################################
+
+. gettext.sh
+export TEXTDOMAIN="bashstyle-rc"
+
+is_gitrepo () {
+    git rev-parse 2>/dev/null \
+        && return 0 \
+        || return 1
+}
+
+get_root () {
+    is_gitrepo && git rev-parse --show-toplevel
+}
+
+prettyprint () {
+    LC_NUMERIC=C printf "%0${2}.0f\n" "${1}"
+}
+
+case ${1} in
+
+    action)
+        if [[ -d "$(get_root)" ]]; then
+            if [[ -f .git/dotest/rebasing ]]; then
+                ACTION="rebase"
+            elif [[ -f .git/dotest/applying ]]; then
+                ACTION="apply"
+            elif [[ -f .git/dotest-merge/interactive ]]; then
+                ACTION="rebase -i"
+            elif [[ -d .git/dotest-merge ]]; then
+                ACTION="rebase -m"
+            elif [[ -f .git/MERGE_HEAD ]]; then
+                ACTION="merge"
+            elif [[ -f .git/index.lock ]]; then
+                ACTION="locked"
+            elif [[ -f .git/BISECT_LOG ]]; then
+                ACTION="bisect"
+            else    ACTION="nothing"
+            fi
+            echo ${ACTION}
+        else
+            echo --
+        fi
+    ;;
+
+    branch)
+        if [[ -d "$(get_root)" ]]; then
+            BRANCH=$(git symbolic-ref HEAD 2>/dev/null)
+            echo "${BRANCH#refs/heads/}"
+        else
+            echo --
+        fi
+    ;;
+
+    revision)
+        if [[ -d "$(get_root)" ]]; then
+            REVISION=$(git rev-parse HEAD 2>/dev/null)
+            REVISION=${REVISION/HEAD/}
+            echo "${REVISION:0:6}"
+        else
+            echo --
+        fi
+    ;;
+
+    battery)
+        check P "acpi" "'systemkit battery'" || exit 1
+
+        state=$(echo "${acpi_output}" | awk '{print $3}')
+        load=$(echo "${acpi_output}" | sed -E 's/.*, ([0-9]+)%,.*/\1/')
+
+        case ${state%,} in
+            Charging)      statesign="^" ;;
+            Discharging)   statesign="v" ;;
+            Full)          statesign="°" ;;
+            * )             statesign="|"
+                            load="0" ;;
+        esac
+
+        [[ ! "$load" =~ ^[0-9]+$ ]] && load=0
+
+        formatted_load=$(prettyprint "${load}" 3)
+        echo "${statesign}${formatted_load}"
+    ;;
+
+    cpuload)
+        NICE_IGNORE=20
+        t="0"
+
+        while read -r cpu ni; do
+            [[ $ni == *-* || $ni -le ${NICE_IGNORE} ]] && t="$t + ${cpu}"
+            [[ ${cpu%%.*} -eq 0 ]] && break
+        done < <(ps -Ao "%cpu= ni="| sort -r)
+
+        cpu=$(echo "$t" | bc)
+        [[ ! "${cpu#.}x" = "${cpu}x" ]] && cpu="0${cpu}"
+        cpu=${cpu%%.*}
+
+        prettyprint "${cpu}" 3
+    ;;
+
+    usedram) prettyprint "$(awk '/MemAvailable/ {avail=$2} END {print int(avail/1024)}' /proc/meminfo)" 5 ;;
+    freeram) prettyprint "$(awk '/MemTotal/ {total=$2} /MemAvailable/ {avail=$2} END {print int((total-avail)/1024)}' /proc/meminfo)" 5 ;;
+    totalram) prettyprint "$(awk '/MemTotal/ {total=$2} END {print int(total/1024)}' /proc/meminfo)" 5 ;;
+
+    usedram%) prettyprint "$(awk '/MemTotal/ {total=$2} /MemAvailable/ {avail=$2} END {print int(((total-avail)/total)*100)}' /proc/meminfo)" 3 ;;
+    freeram%) prettyprint "$(awk '/MemTotal/ {total=$2} /MemAvailable/ {avail=$2} END {print int((avail/total)*100)}' /proc/meminfo)" 3 ;;
+
+    dirsize)
+        if check P "diskus" "systemkit dirsize" &>/dev/null; then
+            TotalBytes=$(diskus | awk '{print $1}')
+        else
+            TotalBytes=$(du -s "${2:-.}" | awk '{print $1}')
+        fi
+
+        if [[ ${TotalBytes} -lt 1024 ]]; then
+                echo "${TotalBytes} KB"
+        elif [[ ${TotalBytes} -lt 1048576 ]]; then
+                echo "$((TotalBytes/1024)) MB"
+        elif [[ ${TotalBytes} -lt 1073741824 ]]; then
+                echo "$((TotalBytes/1048576)) GB"
+        else    echo "$((TotalBytes/1073741824)) TB"
+        fi
+    ;;
+
+    usedspace)  df -h --output=used "${2}" | tail -n 1 | tr -d ' ' ;;
+    freespace)  df -h --output=avail "${2}" | tail -n 1 | tr -d ' ' ;;
+    totalspace) df -h --output=size "${2}" | tail -n 1 | tr -d ' ' ;;
+    usedspace%) df --output=pcent "${2}" | tail -n 1 | tr -d ' ' ;;
+    freespace%)
+        used_pcent
+        used_pcent=$(df --output=pcent "${2}" | tail -n 1 | tr -d ' %')
+
+        if [[ "$used_pcent" =~ ^[0-9]+$ ]]; then
+            echo "$((100 - used_pcent))%"
+        else
+            echo "0%"
+        fi
+    ;;
+
+    load1)  awk '{print $1}' /proc/loadavg ;;
+    load5)  awk '{print $2}' /proc/loadavg ;;
+    load15) awk '{print $3}' /proc/loadavg ;;
+
+    tty)
+        TTY=$(tty)
+        echo "${TTY:5}"
+    ;;
+
+    uptime)
+        uptime_raw=$(</proc/uptime)
+        timeused=${uptime_raw%%.*}
+
+        daysused=$(( timeused / 86400 ))
+        hoursused=$(( (timeused % 86400) / 3600 ))
+        minutesused=$(( (timeused % 3600) / 60 ))
+        secondsused=$(( timeused % 60 ))
+
+        h_fmt=$(prettyprint "${hoursused}" 2)
+        m_fmt=$(prettyprint "${minutesused}" 2)
+        s_fmt=$(prettyprint "${secondsused}" 2)
+
+        echo "${daysused}d ${h_fmt}h:${m_fmt}m:${s_fmt}s"
+    ;;
+
+    processes)
+        procs=$(ps ax | tail -n +2 | wc -l | tr -d ' ')
+        prettyprint "${procs}" 4
+    ;;
+
+    cof | countoverallfiles)
+        find -L "${2:-$PWD}" -maxdepth 1 -mindepth 1 -type f -print0 | tr -cd '\0' | wc -c | tr -d ' '
+    ;;
+    cod | countoveralldirs)
+    find -L "${2:-$PWD}" -maxdepth 1 -mindepth 1 -type d -print0 | tr -cd '\0' | wc -c | tr -d ' '
+    ;;
+    coi | countoverallitems)
+        find -L "${2:-$PWD}" -maxdepth 1 -mindepth 1 -print0 | tr -cd '\0' | wc -c | tr -d ' '
+    ;;
+    cvf | countvisiblefiles)
+        find -L "${2:-$PWD}" -maxdepth 1 -mindepth 1 -type f ! -name ".*" -print0 | tr -cd '\0' | wc -c | tr -d ' '
+    ;;
+    cvd | countvisibledirs)
+        find -L "${2:-$PWD}" -maxdepth 1 -mindepth 1 -type d ! -name ".*" -print0 | tr -cd '\0' | wc -c | tr -d ' '
+    ;;
+    cvi | countvisibleitems)
+        find -L "${2:-$PWD}" -maxdepth 1 -mindepth 1 ! -name ".*" -print0 | tr -cd '\0' | wc -c | tr -d ' '
+    ;;
+    chf | counthiddenfiles)
+        find -L "${2:-$PWD}" -maxdepth 1 -mindepth 1 -type f -name ".*" -print0 | tr -cd '\0' | wc -c | tr -d ' '
+    ;;
+    chd | counthiddendirs)
+        find -L "${2:-$PWD}" -maxdepth 1 -mindepth 1 -type d -name ".*" -print0 | tr -cd '\0' | wc -c | tr -d ' '
+    ;;
+    chi | counthiddenitems)
+        find -L "${2:-$PWD}" -maxdepth 1 -mindepth 1 -name ".*" -print0 | tr -cd '\0' | wc -c | tr -d ' '
+    ;;
+
+    truncpwd)
+        [[ ! ${dirchar} ]] && dirchar="/"
+        [[ ! ${trunc_symbol} ]] && trunc_symbol="«"
+        [[ ! ${trunc_length} ]] && trunc_length=1
+
+        color_ps="${ecolor_ps}"
+        color_sep="${ecolor_separator}"
+        color_wdir="${ecolor_wdir}"
+
+        if [ ! -t 1 ]; then
+            case $(bashstyle --ini-get prompt_style) in
+                dirks | poweruser | quirk | sputnik | equinox ) return 0 ;;
+                * )
+                    color_ps=""
+                    color_sep=""
+                    color_wdir=""
+                ;;
+            esac
+        fi
+
+        if [[ ${pwdmaxlen} != 0 && ${#PWD} -gt ${pwdmaxlen} ]]; then
+            pwdoffset=$((${#PWD}-pwdmaxlen))
+            xPWD="${color_ps}${trunc_symbol}${PWD:${pwdoffset}:${pwdmaxlen}}"
+            newPWD="${xPWD//\//${color_sep}${dirchar}${color_wdir}}"
+        else
+            newPWD="${xPWD//\//${color_sep}${dirchar}${color_wdir}}"
+        fi
+
+        echo -e "${newPWD}"
+    ;;
+
+    showuser)
+        if [ -t 1 ]; then
+            COLOR_ROOT="\001${ered}\002"
+            COLOR_USER="\001${ecolor_user}\002"
+            COLOR_RESET="\001\033[0m\002"
+        else
+            COLOR_ROOT=""
+            COLOR_USER=""
+            COLOR_RESET=""
+        fi
+
+        if [[ ${EUID} -eq 0 ]]; then
+            echo -e "${COLOR_ROOT}${root_char:-#}${COLOR_RESET}"
+        else
+            echo -e "${COLOR_USER}${user_char:-$}${COLOR_RESET}"
+        fi
+    ;;
+
+    *)
+        echo "promptkit (${BSNG_VERSION}) help
+
+-- various system info for prompts --
+
+(c) ${BSNG_YEAR}: Christopher Roy Bratusek <nano@jpberlin.de>
+License: GNU GPL v3 // Homepage: https://www.nanolx.org/
+
+Options         (Values)            Description
+=======         ========            ===========
+action          [---]               print the current action in a Git repo
+branch          [---]               print the current branch in a Git repo
+revision        [---]               get 6 digit revision from a Git repo
+battery         [---]               show battery load state using acpi
+cpuload         [---]               show cpu load
+usedram         [---]               used RAM
+usedram%        [---]               used RAM in %
+freeram         [---]               free RAM
+freeram%        [---]               free RAM in %
+totalram        [---]               total RAM
+dirsize         [---]               size of all items in current dir
+usedspace       [mount]             used space on mountpoint
+freespace       [mount]             free space on mountpoint
+totalspace      [mount]             total space on mountpoint
+usedspace%      [mount]             used space on mountpoint in %
+freespace%      [mount]             free space on mountpoint in %
+load1           [---]               show load average for 1 minute
+load5           [---]               show load average for 5 minutes
+load15          [---]               show load average for 15 minutes
+tty             [---]               show current TTY device node
+uptime          [---]               show uptime in pretty printed format
+cof             [directory]         count all files in directory (or pwd)
+cod             [directory]         count all directories in directory (or pwd)
+coi             [directory]         count all items in directory (or pwd)
+cvf             [directory]         count visible files in directory (or pwd)
+cvd             [directory]         count visible directories in directory (or pwd)
+cvi             [directory]         count visible items in directory (or pwd)
+chf             [directory]         count hidden files in directory (or pwd)
+chd             [directory]         count hidden directories in directory (or pwd)
+chi             [directory]         count hidden items in directory (or pwd)
+truncpwd        [---]               pretty print current directory
+showuser        [---]               display $ or # (for root) or user-set character"
+    ;;
+esac

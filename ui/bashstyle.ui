@@ -222,7 +222,7 @@
           </object>
         </child>
         <child>
-          <object class="GtkButton" id="truncpwd">
+          <object class="GtkButton" id="promptkit truncpwd">
             <property name="focusable">1</property>
             <property name="label" translatable="yes">Trunced Workdir</property>
             <property name="receives-default">1</property>
@@ -423,7 +423,7 @@
           </object>
         </child>
         <child>
-          <object class="GtkButton" id="showuser">
+          <object class="GtkButton" id="promptkit showuser">
             <property name="focusable">1</property>
             <property name="label" translatable="yes">Show User</property>
             <property name="receives-default">1</property>
@@ -435,9 +435,9 @@
           </object>
         </child>
         <child>
-          <object class="GtkDropDown" id="gitkit">
+          <object class="GtkDropDown" id="promptkit">
             <property name="model">
-              <object class="GtkStringList" id="gitkit.strings">
+              <object class="GtkStringList" id="promptkit.strings">
                 <items>
                   <item translatable="yes">Display Git repo info:</item>
                   <item translatable="yes">Branch</item>

@@ -12,7 +12,7 @@
 _show_editmode=$(ini_get show_editmode)
 
 function pre_prompt {
-    if check bt ${_show_editmode}; then
+    if is_true ${_show_editmode}; then
         let prompt_x=$(tput cols)-30
     else
         let prompt_x=$(tput cols)-29
@@ -26,4 +26,4 @@ ${ecolor_separator} ::${ecolor_time} $(date +%T)${ecolor_separator} ]"
 
 PROMPT_COMMAND=pre_prompt
 
-PS1="${color_separator}[${color_user} \u ${color_font}@ ${color_host}\h ${color_ps}: ${color_wdir}\$(truncpwd)$CLOCK_1_COLOR\$(CLOCK_1) ${color_separator}]${color_font} "
+PS1="${color_separator}[${color_user} \u ${color_font}@ ${color_host}\h ${color_ps}: ${color_wdir}\$(promptkit truncpwd)$CLOCK_1_COLOR\$(CLOCK_1) ${color_separator}]${color_font} "

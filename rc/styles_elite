@@ -10,12 +10,12 @@
 #########################################################
 
 _show_editmode=$(ini_get show_editmode)
-check bt ${_show_editmode} && _prompt_prefix=' '
+is_true ${_show_editmode} && _prompt_prefix=' '
 
 PS1="\n\
 ${color_ps}${_prompt_prefix}┌─${color_separator}[ ${color_user}\u ${color_font}@ ${color_host}\h${color_separator} ]${color_ps}─\
-${color_separator}[${color_ps} job #\# ${color_separator}]${color_ps}─${color_separator}[${color_font} \$(systemkit tty)${color_separator} ]\
+${color_separator}[${color_ps} job #\# ${color_separator}]${color_ps}─${color_separator}[${color_font} \$(promptkit tty)${color_separator} ]\
 ${color_ps}─${color_separator}[ ${color_time}\$(date +%H:%M:%S)\
-${color_font} : ${color_date}\$(date +%m/%d/%y)${color_font} :${color_uptime} \$(systemkit uptime)${color_separator} ]\n\
-${color_ps}└─${color_separator}[ ${color_user}\$(showuser)${color_ps} : ${color_wdir}\$(truncpwd)${ELITE_1_COLOR}\$(ELITE_1)${color_separator} ]\
+${color_font} : ${color_date}\$(date +%m/%d/%y)${color_font} :${color_uptime} \$(promptkit uptime)${color_separator} ]\n\
+${color_ps}└─${color_separator}[ ${color_user}\$(promptkit showuser)${color_ps} : ${color_wdir}\$(promptkit truncpwd)${ELITE_1_COLOR}\$(ELITE_1)${color_separator} ]\
 ${color_ps}·>${color_font} "

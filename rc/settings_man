@@ -38,7 +38,7 @@ lfcyan="36m"
 lfgrey="37m"
 lfwhite="97m"
 
-if bt ${BSNG_TERMINAL_DARK}; then
+if is_true ${BSNG_TERMINAL_DARK}; then
     lfblack=${lfwhite}
     lbblack=${lbwhite}
 else

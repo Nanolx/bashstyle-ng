@@ -51,7 +51,7 @@ else
     lsilver="${style};38;5;245"
 fi
 
-if bt ${BSNG_TERMINAL_DARK}; then
+if is_true ${BSNG_TERMINAL_DARK}; then
         lblack=${lwhite}
 else    lwhite=${lblack}
 fi
@@ -65,7 +65,7 @@ done
 
 _custom="$(ini_get custom)"
 
-if bt "$(ini_get use_vivid)" && check P "vivid" "lscolors" &>/dev/null; then
+if is_true "$(ini_get use_vivid)" && prog_exists "vivid" "lscolors" &>/dev/null; then
     dbg_log export LS_COLORS="$(vivid generate $(ini_get vivid_colorscheme)):${_custom}"
 else
     dbg_log export LS_COLORS="*=${_generic}:ex=${_exec}:*.log=${_logs}:*.deb=${_deb}:\

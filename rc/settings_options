@@ -48,21 +48,21 @@ dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" HISTSIZE "${HISTSIZE}"
 dbg_log export HISTFILESIZE="$(ini_get history_size)"
 dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" HISTFILESIZE "${HISTFILESIZE}"
 
-if bt "$(ini_get restore_directory)"; then
+if is_true "$(ini_get restore_directory)"; then
     if [ -f "${HOME}/.lastpwd" ]; then
         lastpwd=$(cat "${HOME}/.lastpwd")
         [ -d "${lastpwd}" ] && dbg_log cd "${lastpwd}"
     fi
 fi
 
-if bt "$(ini_get grep_options)"; then
+if is_true "$(ini_get grep_options)"; then
     if [ -n "$(ini_get grep_options_string)" ]; then
         dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" grep "$(eval_gettext "Grep options")" "$(ini_get grep_options_string)"
         grep_opts="$(ini_get grep_options_string)"
     fi
 fi
 
-if bt "$(ini_get use_grep_colors)" && bt "$(ini_get enable_colors)"; then
+if is_true "$(ini_get use_grep_colors)" && is_true "$(ini_get enable_colors)"; then
     dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" Colored grep "$(eval_gettext "On")"
     grep_opts_color="--color=auto"
 
@@ -98,24 +98,24 @@ alias grep="grep ${grep_opts} ${grep_opts_color}"
 dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" dd "$(eval_gettext "Options")"
 dd_opts=""
 
-if bt "$(ini_get dd_noerror)"; then
+if is_true "$(ini_get dd_noerror)"; then
     dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" dd "$(eval_gettext "don't abort at errors")"
     dbg_log export dd_opts+="conv=noerror "
 fi
 
 dd_version="$(gawk '/^dd/{gsub("\\.","") ; print $3}'  <(dd --version))"
 
-if bt "$(ini_get dd_progress)" && [ "${dd_version}" -ge 824 ]; then
+if is_true "$(ini_get dd_progress)" && [ "${dd_version}" -ge 824 ]; then
     dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" dd "$(eval_gettext "display progressbar")"
     dbg_log export dd_opts+="status=progress "
-elif bt "$(ini_get dd_progress)"; then
+elif is_true "$(ini_get dd_progress)"; then
     dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" dd "$(eval_gettext "display progressbar")" \
         "$(eval_gettext "was requested by user, but coreutils is not 8.24 or newer")"
 fi
 
 dbg_log alias dd="dd ${dd_opts}"
 
-if bt "$(ini_get use_bat)"; then
+if is_true "$(ini_get use_bat)"; then
     if command -v batcat >/dev/null; then
         batcmd=batcat
     elif command -v bat >/dev/null; then
@@ -140,7 +140,7 @@ if bt "$(ini_get use_bat)"; then
     fi
 fi
 
-if bt "$(ini_get curl_useragent)"; then
+if is_true "$(ini_get curl_useragent)"; then
     if [ -n "$(ini_get curl_useragent_string)" ]; then
         dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" "$(eval_gettext "cURL UserAgent")" "$(ini_get curl_useragent_string)"
         grep -q user-agent "${HOME}/.curlrc" 2>/dev/null && \
@@ -150,7 +150,7 @@ if bt "$(ini_get curl_useragent)"; then
     fi
 fi
 
-if bt "$(ini_get wget_useragent)"; then
+if is_true "$(ini_get wget_useragent)"; then
     if [ -n "$(ini_get wget_useragent_string)" ]; then
         dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" "$(eval_gettext "wget UserAgent")" "$(ini_get wget_useragent_string)"
         grep -q user_agent "${HOME}/.wgetrc" 2>/dev/null && \
@@ -160,7 +160,7 @@ if bt "$(ini_get wget_useragent)"; then
     fi
 fi
 
-if bt "$(ini_get less_options)"; then
+if is_true "$(ini_get less_options)"; then
     if [ -n "$(ini_get less_options_string)" ]; then
         dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" "$(eval_gettext "less pager options")" "$(ini_get less_options_string)"
         dbg_log export LESS="$(ini_get less_options_string)"

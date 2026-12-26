@@ -36,9 +36,49 @@ else
     export BSNG_TERMINAL_DARK=False
 fi
 
-# global aliases / settings
-alias bt="check bt"
-alias bf="check bf"
+is_true () {
+    case ${1,,} in
+        true|1) return 0 ;;
+        *)      return 1 ;;
+    esac
+}
+
+is_false () {
+    case ${1,,} in
+        false|0) return 0 ;;
+        *)       return 1 ;;
+    esac
+}
+
+loop () {
+    if [[ -n "${2}" ]]; then
+        old_ifs="$IFS"
+        IFS=":"
+
+        for dir in ${1}; do
+            IFS="${old_ifs}"
+
+            if [[ -e "${dir}/${2}" ]]; then
+                echo "${dir}/${2}"
+                exit 0
+            fi
+        done
+        IFS="${old_ifs}"
+    fi
+}
+
+prog_exists () {
+    local dependency="${1}"
+    local program="${2}"
+    local dep_return=1
+
+    if [[ -z "$(loop "${PATH}" "${dependency}")" ]]; then
+        echo "$(eval_gettext "${dependency} not found, ${program} will not work.")"
+        return 1
+    fi
+
+    return 0
+}
 
 dbg_log shopt -s checkwinsize
 
@@ -114,22 +154,22 @@ if [ -n "$(ini_get path)" ]; then
     PATH="$(ini_get path)"
 fi
 
-bt "$(ini_get path_wd)" && PATH="${PATH}:."
+is_true "$(ini_get path_wd)" && PATH="${PATH}:."
 [[ ${PATH} != *games* && -d /usr/games/ ]] && PATH="${PATH}:/usr/games:/usr/local/games"
 [[ ${PATH} != *${HOME}/bin* && -d ${HOME}/bin ]] && PATH="${PATH}:${HOME}/bin"
 export PATH
 
 # color settings: general, ls and manpages
-if bt "$(ini_get enable_colors)"; then
+if is_true "$(ini_get enable_colors)"; then
     set -a
     dbg_log source ${BSNG_RCDIR}/settings_color
     set +a
-    bt "$(ini_get use_lscolors)" && dbg_log source ${BSNG_RCDIR}/settings_ls
-    bt "$(ini_get less_termcap_color)" && dbg_log source ${BSNG_RCDIR}/settings_man
+    is_true "$(ini_get use_lscolors)" && dbg_log source ${BSNG_RCDIR}/settings_ls
+    is_true "$(ini_get less_termcap_color)" && dbg_log source ${BSNG_RCDIR}/settings_man
 fi
 
 # Bash prompt theming
-if bt "$(ini_get use_bashstyle)"; then
+if is_true "$(ini_get use_bashstyle)"; then
     dbg_msg "$(eval_gettext "BashStyle-NG Loading:")" BashStyle-NG
     dbg_log source ${BSNG_RCDIR}/styles_hook
 
@@ -153,7 +193,7 @@ if bt "$(ini_get use_bashstyle)"; then
     dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" PS4 "$(ini_get ps4)"
     PS4="${color_ps4} $(ini_get ps4)${color_font} "
 
-    if bt "$(ini_get random_style)"; then
+    if is_true "$(ini_get random_style)"; then
         dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" "$(eval_gettext "Random Prompt")"
 
         number=$(random -r 11)
@@ -177,7 +217,7 @@ if bt "$(ini_get use_bashstyle)"; then
         pstyle=$(ini_get prompt_style)
     fi
 
-    if bt "$(ini_get use_custom_prompt)"; then
+    if is_true "$(ini_get use_custom_prompt)"; then
         dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" "$(eval_gettext "Custom")" Prompt
         dbg_log source ${BSNG_RCDIR}/styles_custom
     elif [[ -e ${BSNG_RCDIR}/styles_${pstyle} ]]; then
@@ -192,8 +232,8 @@ if bt "$(ini_get use_bashstyle)"; then
 fi
 
 # readline settings
-bt "$(ini_get use_readlinecfg)" && dbg_log source ${BSNG_RCDIR}/settings_readline
-bt "$(ini_get use_keybindingscfg)" && dbg_log source ${BSNG_RCDIR}/settings_keybindings
+is_true "$(ini_get use_readlinecfg)" && dbg_log source ${BSNG_RCDIR}/settings_readline
+is_true "$(ini_get use_keybindingscfg)" && dbg_log source ${BSNG_RCDIR}/settings_keybindings
 
 # Bash settings: shopts and aliases
 dbg_log source ${BSNG_RCDIR}/settings_shopt
@@ -203,9 +243,9 @@ dbg_log source ${BSNG_RCDIR}/settings_alias
 dbg_log source ${BSNG_RCDIR}/settings_options
 
 # external settings: Vim, Nano and Git
-bt "$(ini_get use_vimcfg)" && dbg_log source ${BSNG_RCDIR}/settings_vim
-bt "$(ini_get use_nanocfg)" && dbg_log source ${BSNG_RCDIR}/settings_nano
-bt "$(ini_get use_gitcfg)" && dbg_log source ${BSNG_RCDIR}/settings_git
+is_true "$(ini_get use_vimcfg)" && dbg_log source ${BSNG_RCDIR}/settings_vim
+is_true "$(ini_get use_nanocfg)" && dbg_log source ${BSNG_RCDIR}/settings_nano
+is_true "$(ini_get use_gitcfg)" && dbg_log source ${BSNG_RCDIR}/settings_git
 
 # extra BashStyle functions
 for module in cd remember_command colorshell history; do
@@ -218,7 +258,7 @@ if [[ $(ini_get user_birthday) == $(date +%m-%d) ]]; then
 elif [[ -n $(ini_get welcome_message) ]]; then
     welcome="$(ini_get welcome_message)"
     dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" "$(eval_gettext "Welcome Message")"
-    if check P "${welcome%\ *}"; then
+    if prog_exists "${welcome%\ *}"; then
         dbg_log eval "${welcome}"
     else
         dbg_log echo "${welcome}"
@@ -233,11 +273,11 @@ bashstyle_trap_add 'bashstyle_remember_command' ERR
 
 # colorshell
 
-if bt "$(ini_get colorshell)" && bt "$(ini_get enable_colors)"; then
+if is_true "$(ini_get colorshell)" && is_true "$(ini_get enable_colors)"; then
     dbg_msg "$(eval_gettext "Add colorshell to DEBUG trap")"
     bashstyle_trap_add 'bashstyle_colorshell' DEBUG
 
-    if bt "$(ini_get colorshell_reset)"; then
+    if is_true "$(ini_get colorshell_reset)"; then
         dbg_msg "$(eval_gettext "Add colorshell-reset to DEBUG trap")"
         bashstyle_trap_add 'bashstyle_colorshell_reset' DEBUG
     fi
@@ -245,16 +285,16 @@ fi
 
 # history syncronization
 
-if bf "$(ini_get history_isolate)"; then
+if is_false "$(ini_get history_isolate)"; then
     alias history=bashstyle_history
-    if bt "$(ini_get history_sync)"; then
+    if is_true "$(ini_get history_sync)"; then
         dbg_msg "$(eval_gettext "Add history syncronization to DEBUG trap")"
         bashstyle_trap_add 'bashstyle_history_sync' DEBUG
     fi
 fi
 
 # remember directory
-if bt "$(ini_get restore_directory)"; then
+if is_true "$(ini_get restore_directory)"; then
 bashstyle_remember_directory () {
     printf %s "${PWD}" > "${HOME}/.lastpwd"
 }
@@ -273,8 +313,5 @@ unset -f bashstyle_trap_add
 unset -f trap_fatal trap_error trap_log
 unset -f ini_get ini_set ini_add def_get ven_get rc_add
 unset -f dbg_msg dbg_log dbg_finalize
-
-unalias bt
-unalias bf
 
 export BSNG_TRAP_RECORD=True

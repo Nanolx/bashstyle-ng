@@ -9,6 +9,21 @@ between.  For more detailed information see the git log.
 11.7 (2027ddmm) "Kakariko"
 ==========================
 
+   • General Changes
+
+        − BashStyle-NG included many scripts not directly related to
+          customizing your prompt, all prompt related features have been
+          consolidated into the ‘promptkit’ utility.
+
+          Everything else will be moved to the ‘Nanolx’ project.
+          Originally BashStyle-NG held all theese scripts, as I had no
+          other project for that purpose.  Nanolx on the other hand has
+          originally been nothing more than metapackages pulling
+          dependencies, but over the course of the last year, it grew
+          bigger, holding several scripts and utilities I use to
+          maintain my and my family's computers, so it was overdue to
+          move all non-prompt related stuff from BashStyle-NG to Nanolx.
+
    • Bug Fixes
 
         − #333: Syntax fix in ‘Equinox’ prompt, regarding ‘git’
@@ -18,9 +33,6 @@ between.  For more detailed information see the git log.
 
         − ‘remember_command’ now prints starting from left again,
           started printing from right in 11.6.
-
-        − Code review by ‘Mistral’ for ‘batchrename’, ‘sufffix’ and
-          ‘randomfile’ scripts
 
 11.6 (20261211) "Wuhu Island"
 =============================

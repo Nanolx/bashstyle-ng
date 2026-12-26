@@ -32,7 +32,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
     dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Bellstyle "$(ini_get bellstyle)"
     rc_add "set bell-style $(ini_get bellstyle)"
 
-    if bt "$(ini_get completion)"; then
+    if is_true "$(ini_get completion)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Disable-Completion "$(eval_gettext "Off")"
         rc_add "set disable-completion off"
     else
@@ -40,7 +40,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set disable-completion on"
     fi
 
-    if bt "$(ini_get scroll_horizontal)"; then
+    if is_true "$(ini_get scroll_horizontal)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Horizontal-Scroll-Mode "$(eval_gettext "On")"
         rc_add "set horizontal-scroll-mode on"
     else
@@ -48,7 +48,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set horizontal-scroll-mode off"
     fi
 
-    if bt "$(ini_get ambiguous_show)"; then
+    if is_true "$(ini_get ambiguous_show)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Show-All-If-Ambiguous "$(eval_gettext "On")"
         rc_add "set show-all-if-ambiguous on"
     else
@@ -56,7 +56,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set show-all-if-ambiguous off"
     fi
 
-    if bt "$(ini_get complete_hidden)"; then
+    if is_true "$(ini_get complete_hidden)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Match-Hidden-Files "$(eval_gettext "On")"
         rc_add "set match-hidden-files on"
     else
@@ -64,7 +64,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set match-hidden-files off"
     fi
 
-    if bt "$(ini_get ignore_case)"; then
+    if is_true "$(ini_get ignore_case)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Completion-Ignore-Case "$(eval_gettext "On")"
         rc_add "set completion-ignore-case on"
     else
@@ -72,7 +72,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set completion-ignore-case off"
     fi
 
-    if bt "$(ini_get visible_stats)"; then
+    if is_true "$(ini_get visible_stats)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Visible-Stats "$(eval_gettext "On")"
         rc_add "set visible-stats on"
     else
@@ -80,7 +80,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set visible-stats off"
     fi
 
-    if bt "$(ini_get colored_stats)"; then
+    if is_true "$(ini_get colored_stats)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Colored-Stats "$(eval_gettext "On")"
         rc_add "set colored-stats on"
     else
@@ -88,7 +88,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set colored-stats off"
     fi
 
-    if bt "$(ini_get skip_completed_text)"; then
+    if is_true "$(ini_get skip_completed_text)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Skip completed text "$(eval_gettext "On")"
         rc_add "set skip-completed-text on"
     else
@@ -96,7 +96,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set skip-completed-text off"
     fi
 
-    if bt "$(ini_get complete_horizontal)"; then
+    if is_true "$(ini_get complete_horizontal)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Print-Completions-Horizontally "$(eval_gettext "On")"
         rc_add "set print-completions-horizontally on"
     else
@@ -104,7 +104,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set print-completions-horizontally off"
     fi
 
-    if bt "$(ini_get mark_directories)"; then
+    if is_true "$(ini_get mark_directories)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Mark-Directories "$(eval_gettext "On")"
         rc_add "set mark-directories on"
     else
@@ -112,7 +112,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set mark-directories off"
     fi
 
-    if bt "$(ini_get mark_symbolic_directories)"; then
+    if is_true "$(ini_get mark_symbolic_directories)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Mark-Symlinked-Directories "$(eval_gettext "On")"
         rc_add "set mark-symlinked-directories on"
     else
@@ -120,7 +120,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set mark-symlinked-directories off"
     fi
 
-    if bt "$(ini_get mark_modified)"; then
+    if is_true "$(ini_get mark_modified)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Mark-Modified-Lines "$(eval_gettext "On")"
         rc_add "set mark-modified-lines on"
     else
@@ -128,7 +128,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set mark-modified-lines off"
     fi
 
-    if bt "$(ini_get show_editmode)"; then
+    if is_true "$(ini_get show_editmode)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Show Editing Mode "$(eval_gettext "On")"
         rc_add "set show-mode-in-prompt on"
     else
@@ -139,7 +139,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
     dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Completion-Query-Items "$(ini_get query_items)"
     rc_add "set completion-query-items $(ini_get query_items)"
 
-    if bt "$(ini_get colored_completion_prefix)"; then
+    if is_true "$(ini_get colored_completion_prefix)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Colored Completion Prefix "$(eval_gettext "On")"
         rc_add "set colored-completion-prefix on"
     else
@@ -147,7 +147,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set colored-completion-prefix off"
     fi
 
-    if bt "$(ini_get enable_bracketed_paste)"; then
+    if is_true "$(ini_get enable_bracketed_paste)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Enable Bracketed Paste "$(eval_gettext "On")"
         rc_add "set enable-bracketed-paste on"
     else
@@ -155,7 +155,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         rc_add "set enable-bracketed-paste off"
     fi
 
-    if bt "$(ini_get show_editmode)"; then
+    if is_true "$(ini_get show_editmode)"; then
         if [[ "$(ini_get editing_mode)" == emacs ]]; then
             dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Emacs Mode String "$(ini_get emacs_mode_string)"
             rc_add "set emacs-mode-string $(ini_get emacs_mode_string)"
@@ -168,7 +168,7 @@ if (( "${#bsng_inputrc[@]}" == 0 )); then
         fi
     fi
 
-    if bt "$(ini_get search_ignore_case)"; then
+    if is_true "$(ini_get search_ignore_case)"; then
         dbg_msg "$(eval_gettext "ReadlineCFG Setting:")" Search-Ignore-Case "$(eval_gettext "On")"
         rc_add "set search-ignore-case on"
     else

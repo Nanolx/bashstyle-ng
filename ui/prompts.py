@@ -11,9 +11,9 @@
 
 empty_pc = r""""""
 
-separator_ps = r"""\\u @ \h | \d | \\t | \$(truncpwd) | \$(showuser) -> """
+separator_ps = r"""\\u @ \h | \d | \\t | \$(promptkit truncpwd) | \$(promptkit showuser) -> """
 
-vector_ps = r"""\┌( \u @ \h )─( \$(date +%I:%M%P) -:- \$(date +%m)/\$(date +%d) )\└( \$(truncpwd) )·> """
+vector_ps = r"""\┌( \u @ \h )─( \$(date +%I:%M%P) -:- \$(date +%m)/\$(date +%d) )\└( \$(promptkit truncpwd) )·> """
 
 clock_pc = r"""let prompt_x=$(tput cols)-29
 tput sc
@@ -21,7 +21,7 @@ tput cup 0 ${prompt_x}
 echo -n \"[ $(date '+%a, %d %b %y'):: $(date +%T) ]\"
 tput rc"""
 
-clock_ps = r"""[ \u @ \h: \$(truncpwd) ] """
+clock_ps = r"""[ \u @ \h: \$(promptkit truncpwd) ] """
 
 equinox_pc = r"""host=${HOSTNAME/.*}
 [[ ! ${dirchar} ]] && dirchar="/"
@@ -58,19 +58,19 @@ do
     case ${i} in
         ${j} )
             echo -en \"\\033[${j};$((${COLUMNS}-29))H\"
-            echo -en \"( system-load: $(systemkit load1) )────────┤\"
+            echo -en \"( system-load: $(promptkit load1) )────────┤\"
         ;;
         ${k} )
             echo -en \"\\033[${k};$((${COLUMNS}-29))H\"
-            echo -en \"( cpu-load: $(systemkit cpuload) )────────────┤\"
+            echo -en \"( cpu-load: $(promptkit cpuload) )────────────┤\"
         ;;
         ${l} )
             echo -en \"\\033[${l};$((${COLUMNS}-29))H\"
-            echo -en \"( ram: $(systemkit usedram)mb / $(systemkit freeram)mb )─────┤\"
+            echo -en \"( ram: $(promptkit usedram)mb / $(promptkit freeram)mb )─────┤\"
         ;;
         ${m} )
             echo -en \"\\033[${m};$((${COLUMNS}-29))H\"
-            echo -en \"( processes:${epscolor} $(systemkit processes) )──────────┤\"
+            echo -en \"( processes:${epscolor} $(promptkit processes) )──────────┤\"
         ;;
         ${n} )
             echo -en \"\\033[${n};$((${COLUMNS}-29))H\"
@@ -84,9 +84,9 @@ do
         ;;
         ${o} )
             echo -en \"\\033[${n};$((${COLUMNS}-29))H\"
-            _branch=$(gitkit branch)
-            _revision=$(gitkit revision)
-            _action=$(gitkit action)
+            _branch=$(promptkit branch)
+            _revision=$(promptkit revision)
+            _action=$(promptkit action)
             let _fill=$((29 - ${_equinox_git_base_len} - ${#_branch} - ${#_revision} - ${#_action}))
             if [ "${_fill}" -lt 0 ]; then
                 _branch=${branch:0:_fill}
@@ -107,9 +107,9 @@ do
 done
 let prompt_line=${LINES}-1"""
 
-equinox_ps = r"""\[\\033[\${prompt_line};0H\]\┌─( \u @ \h )─\${fill}─( \$(_newPWD) )────┘\└─( uptime: \$(systemkit uptime): \$(showuser) )·> """
+equinox_ps = r"""\[\\033[\${prompt_line};0H\]\┌─( \u @ \h )─\${fill}─( \$(_newPWD) )────┘\└─( uptime: \$(promptkit uptime): \$(promptkit showuser) )·> """
 
-elite_ps = r"""\┌─[ \u @ \h ]─[ job #\# ]─[ \$(systemkit tty) ]─[ \$(date +%H:%M:%S): \$(date +%m/%d/%y): \$(systemkit uptime) ]\└─[ \$(showuser): \$(truncpwd) ]·> """
+elite_ps = r"""\┌─[ \u @ \h ]─[ job #\# ]─[ \$(promptkit tty) ]─[ \$(date +%H:%M:%S): \$(date +%m/%d/%y): \$(promptkit uptime) ]\└─[ \$(promptkit showuser): \$(promptkit truncpwd) ]·> """
 
 poweruser_pc = r"""
 local one=$(uptime | sed -e \"s/.*load average: \(.*\...\), \(.*\...\), \(.*\...\)/\\1/\" -e \"s/ //g\")
@@ -142,20 +142,20 @@ fi
 unset devicetemp"""
 
 poweruser_ps = r"""\[ \$(date +%T) - \$(date +%D) ]
-[ \u @ \h ]\ [ \${files}.\${hiddenfiles}-\${executables}x \$(systemkit dirsize)
+[ \u @ \h ]\ [ \${files}.\${hiddenfiles}-\${executables}x \$(promptkit dirsize)
 ${directories}.\${hiddendirectories}d\${links}\${devices} ][ \${loaddiff} ][
-$(ps ax | wc -l | sed -e \\\"s:::g\\\")proc ]\[ \$(truncpwd) ] \$(showuser) """
+$(ps ax | wc -l | sed -e \\\"s:::g\\\")proc ]\[ \$(promptkit truncpwd) ] \$(promptkit showuser) """
 
-dirks_ps = r"""\[ \\t ] \u \$(truncpwd) $ """
+dirks_ps = r"""\[ \\t ] \u \$(promptkit truncpwd) $ """
 
-dotprompt_ps = r"""\.:[ \u @ \h ]:. .:[ \$(truncpwd) ]:..:[·> """
+dotprompt_ps = r"""\.:[ \u @ \h ]:. .:[ \$(promptkit truncpwd) ]:..:[·> """
 
-sepang_ps = r"""\⊏⁅ \u ⁑ \h ⁆⁅ \d ⁑ \\t ⁑ \$(systemkit uptime) ⁆⊐\⊏⁅ \$(truncpwd) ⁆⊐≻ """
+sepang_ps = r"""\⊏⁅ \u ⁑ \h ⁆⁅ \d ⁑ \\t ⁑ \$(promptkit uptime) ⁆⊐\⊏⁅ \$(promptkit truncpwd) ⁆⊐≻ """
 
-quirk_ps = r"""\ -( \u / \h )-( \$(systemkit tty) )-( uptime: \$(systemkit uptime) )-( \$(date +%H:%M)
-$(date +%d-%b-%y ) )-( files: \$(systemkit countvisiblefiles) / folders: \$(systemkit countvisibledirs) )-\ -< \$(truncpwd) >- """
+quirk_ps = r"""\ -( \u / \h )-( \$(promptkit tty) )-( uptime: \$(promptkit uptime) )-( \$(date +%H:%M)
+$(date +%d-%b-%y ) )-( files: \$(promptkit countvisiblefiles) / folders: \$(promptkit countvisibledirs) )-\ -< \$(promptkit truncpwd) >- """
 
-sputnik_ps = r"""\♦♦( \u @ \h: Space on /: \$(systemkit usedspace /) used of \$(systemkit totalspace /) )♦♦( \$(truncpwd) )♦♦\♦♦( \$(date +%H:%M) → \$(date \\\"+%a, %d %b %y\\\"): uptime: \$(systemkit uptime) \$(showuser) )♦♦ """
+sputnik_ps = r"""\♦♦( \u @ \h: Space on /: \$(promptkit usedspace /) used of \$(promptkit totalspace /) )♦♦( \$(promptkit truncpwd) )♦♦\♦♦( \$(date +%H:%M) → \$(date \\\"+%a, %d %b %y\\\"): uptime: \$(promptkit uptime) \$(promptkit showuser) )♦♦ """
 
 ayoli_pc = r"""newPWD=\"${PWD}\"
 host=${HOSTNAME/.*}
