@@ -72,8 +72,9 @@ case ${1} in
     ;;
 
     battery)
-        check P "acpi" "'systemkit battery'" || exit 1
+        prog_exists "acpi" "'systemkit battery'" || exit 1
 
+        acpi_output=$(acpi 2>/dev/null || true)
         state=$(echo "${acpi_output}" | awk '{print $3}')
         load=$(echo "${acpi_output}" | sed -E 's/.*, ([0-9]+)%,.*/\1/')
 
@@ -115,7 +116,7 @@ case ${1} in
     freeram%) prettyprint "$(awk '/MemTotal/ {total=$2} /MemAvailable/ {avail=$2} END {print int((avail/total)*100)}' /proc/meminfo)" 3 ;;
 
     dirsize)
-        if check P "diskus" "systemkit dirsize" &>/dev/null; then
+        if prog_exists "diskus" "systemkit dirsize" &>/dev/null; then
             TotalBytes=$(diskus | awk '{print $1}')
         else
             TotalBytes=$(du -s "${2:-.}" | awk '{print $1}')
@@ -136,7 +137,6 @@ case ${1} in
     totalspace) df -h --output=size "${2}" | tail -n 1 | tr -d ' ' ;;
     usedspace%) df --output=pcent "${2}" | tail -n 1 | tr -d ' ' ;;
     freespace%)
-        used_pcent
         used_pcent=$(df --output=pcent "${2}" | tail -n 1 | tr -d ' %')
 
         if [[ "$used_pcent" =~ ^[0-9]+$ ]]; then
