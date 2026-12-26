@@ -40,18 +40,6 @@ else
     done
 fi
 
-if is_true "$(ini_get git_ssh_remember)"; then
-    dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" Git "$(eval_gettext "SSH Remember")" "$(eval_gettext "On")"
-    dbg_msg "$(eval_gettext "Bashstyle-NG Setting:")" Git "$(eval_gettext "SSH Timeout")" "$(ini_get git_ssh_timeout)"
-    dbg_log eval "$(ssh-agent -s -t "$(ini_get git_ssh_timeout)")" >/dev/null
-
-    if [ -n "${git_ssh_keyfile}" ]; then
-        dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" Git "$(eval_gettext "SSH Keyfile")" "$(ini_get git_ssh_keyfile)"
-    fi
-else
-    dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" Git "$(eval_gettext "SSH Remember")" "$(eval_gettext "Off")"
-fi
-
 if [ -n "$(ini_get git_editor)" ]; then
     dbg_msg "$(eval_gettext "BashStyle-NG Setting:")" Git "$(eval_gettext "editor")"
     dbg_log git config --global core.editor "$(ini_get git_editor)"

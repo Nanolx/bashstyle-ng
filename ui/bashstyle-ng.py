@@ -135,7 +135,6 @@ class BashStyleNG(Gtk.Application):
         WidgetHandler.InitEntry("git_mail", "Git", "git_user_mail")
         WidgetHandler.InitEntry("git_editor", "Git", "git_editor")
         WidgetHandler.InitEntry("git_signkey", "Git", "git_signkey")
-        WidgetHandler.InitEntry("git_ssh_keyfile", "Git", "git_ssh_keyfile")
         WidgetHandler.InitEntry("vim_rulerformat", "Vim", "rulerformat")
         WidgetHandler.InitEntry("ls_custom", "LSColors", "custom")
 
@@ -157,7 +156,6 @@ class BashStyleNG(Gtk.Application):
         WidgetHandler.InitIconSpinButton("timeout_label", "timeout", "Advanced", "timeout", 0, 10000)
         WidgetHandler.InitIconSpinButton("bat_tabwidth_label", "bat_tabwidth", "Advanced", "bat_tabwidth", 2, 16)
         WidgetHandler.InitIconSpinButton("query_items_label", "query_items", "Readline", "query_items", 10, 10000)
-        WidgetHandler.InitIconSpinButton("git_ssh_timeout_label", "git_ssh_timeout", "Git", "git_ssh_timeout", 60, 3600)
         WidgetHandler.InitIconSpinButton("vim_tabstop_label", "vim_tabstop", "Vim", "tab_length", 2, 16)
         WidgetHandler.InitIconSpinButton("vim_autowrap_label", "vim_autowrap", "Vim", "wrap_length", 40, 500)
         WidgetHandler.InitIconSpinButton("vim_foldlevelstart_label", "vim_foldlevelstart", "Vim", "foldlevelstart", 4, 32)
@@ -239,7 +237,6 @@ class BashStyleNG(Gtk.Application):
         WidgetHandler.InitCheckButton("git_color", "Git", "git_color")
         WidgetHandler.InitCheckButton("git_aliases", "Git", "git_aliases")
         WidgetHandler.InitCheckButton("git_delta", "Git", "git_delta")
-        WidgetHandler.InitCheckButton("git_ssh_remember", "Git", "git_ssh_remember")
         WidgetHandler.InitCheckButton("vim_backup", "Vim", "vim_backup")
         WidgetHandler.InitCheckButton("vim_jump", "Vim", "jump_back")
         WidgetHandler.InitCheckButton("vim_sline", "Vim", "start_line")

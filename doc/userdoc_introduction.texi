@@ -66,19 +66,15 @@ factory default settings.
 @heading Utilities
 @itemize @bullet
 
-@b{BashStyle-NG} features a set of own utilities, for example:
+@b{BashStyle-NG} ships one own utility:
 
-@item @code{gitkit} which features various companion functions for `git`
+@item @code{promptkit} shows various system and git information, formatted so that
+you can use it directly in your prompt (which several prompts and the prompt
+builder do)
 
-@item @code{systemkit} grab system information, in most cases formatted so that you can
-use it directly in your prompt (which several prompts and the prompt builder do)
-
-@item @code{sufffix} a script that fixes file suffixes according to their mime type
-
-@item @code{random} create random strings of various types (for example for passwords)
-
-@item @code{randomfile} select a random file from a list of files and optionally perform
-an action on it (like opening a random image or playing a random mp3)
+All other utilities (for example @code{gitkit}, @code{systemkit}, @code{sufffix},
+@code{random}, @code{randomfile}) moved to @b{Nanolx} as of BashStyle-NG 11.7
+(Nanolx 5.1.0), see @url{https://gitlab.com/Nanolx/nanolx}.
 @end itemize
 
 @heading Documentation

@@ -74,18 +74,14 @@ documentation for more.
 
 ### Utilities <a href="#Utilities" class="copiable-link">¶</a>
 
-- **BashStyle-NG** features a set of own utilities, for example:
-- `gitkit` which features various companion functions for ‘git‘
-- `systemkit` grab system information, in most cases formatted so that
+- **BashStyle-NG** ships one own utility:
+- `promptkit` shows various system and git information, formatted so that
   you can use it directly in your prompt (which several prompts and the
   prompt builder do)
-- `sufffix` a script that fixes file suffixes according to their mime
-  type
-- `random` create random strings of various types (for example for
-  passwords)
-- `randomfile` select a random file from a list of files and optionally
-  perform an action on it (like opening a random image or playing a
-  random mp3)
+- All other utilities (for example `gitkit`, `systemkit`, `sufffix`,
+  `random`, `randomfile`) moved to **Nanolx** as of BashStyle-NG 11.7
+  (Nanolx 5.1.0), see
+  <a href="https://gitlab.com/Nanolx/nanolx" class="url">https://gitlab.com/Nanolx/nanolx</a>
 
 ### Documentation <a href="#Documentation" class="copiable-link">¶</a>
 

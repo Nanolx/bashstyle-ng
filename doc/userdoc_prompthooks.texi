@@ -104,13 +104,13 @@ name, eg.:
 @b{Note:} if the terminal is set to dark (autodetected by BashStyle-NG), then
 black becomes white, else white becomes black, that's not a bug, but a feature.
 
-Here's an example that hooks into the @b{sepa-ng} prompt, we use @code{gitkit}
-o show branch, revision (like svn revision) and current action in repository in
+Here's an example that hooks into the @b{sepa-ng} prompt, we use @code{promptkit}
+to show branch, revision (like svn revision) and current action in repository in
 yellow:
 
 @example
 SEPA_NG_1_COLOR=$yellow
 SEPA_NG_1 () @{
-    echo -e " $(gitkit branch):$(gitkit revno):$(gitkit action) "
+    echo -e " $(promptkit branch):$(promptkit revno):$(promptkit action) "
 @}
 @end example
