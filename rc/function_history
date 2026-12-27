@@ -90,6 +90,7 @@ else
             exec 9>>"${BSNG_TMP_HISTLOCK}"
             flock -x 9 || return 1
 
+            [[ -z "${HISTFILE}" ]] && HISTFILE="${HOME}/.bash_history"
             builtin history -a
 
             case ${HISTCONTROL} in
