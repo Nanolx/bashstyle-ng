@@ -32,31 +32,18 @@ Depends:        bash (>= 3.2),
                 python3-configobj,
                 sed (>= 4.2.1),
                 less,
-                libgtk-3-bin,
+                libgtk-4-bin,
                 ${misc:Depends},
                 ${python3:Depends}
 Suggests:       nano,
                 vim,
-                acpi,
-                dmidecode,
-                tree,
-                ghostscript,
-                pciutils,
-                usbutils,
                 git,
-                aapt,
-                dnsutils,
+                git-delta,
                 bat,
-                xe,
-                fd-find,
-                xmlindent,
-                ghostscript,
-                openssh-client,
-                diskus,
-                curl,
+                lsd,
                 plocate,
-                lsd
-Description: Graphical tool and functions for customizing Bash
+                vivid
+Description: Graphical tool for customizing Bash and co.
  BashStyle-NG is a graphical tool and toolchain for changing the behaviour
  and look'n'feel of Bash, Readline, Vim, Nano and Git.
  .
@@ -109,18 +96,5 @@ Description: Graphical tool and functions for customizing Bash
     - un/set case sensitive search
     - fix backspace and numblock assignment
   Extras:
-    - systemkit: show various system information, including cpu, system load,
-      used/free/total ram and more
-    - gitkit: various companion functions for Git, like exporting the repo
-      (like 'svn export'), creating tar.gz/tar.bz2/tar.xz/.zip archives from
-      repo, getting active branch/action/revision/revno from repo (for PS1)
-    - math conversion functions: convasc, convbin, convdec, convhex, convoct,
-      convtemp. Convert between ascii, binary, decimal, hexadecimal, octal or
-      temperature units
-    - random: create random strings (for example passwords) of various types
-    - scripts for working with files: map (run a command on given files, for
-      non-batch commands), basefile (extract extension, filename with/without
-      extension or filepath from full filename, similar to basename), randomfile
-      (perform action on a random file, also has history, multiple executions
-      support and more)
-    - and several more (see /usr/share/bashstyle-ng/functions/ for all)
+    - promptkit: show various system information, including cpu, system load,
+      used/free/total ram, git repo information and more
