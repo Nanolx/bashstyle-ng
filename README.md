@@ -2,11 +2,11 @@
 
 ## 1 Introduction <a href="#Introduction" class="copiable-link">¶</a>
 
-**BashStyle-NG** is a graphical utility and toolchain for changing the
-look, feel, and behavior of `Bash`, `Readline`, `Vim`, `Nano`, and
-`Git`. It acts as a central hub to add advanced features, configuration
-and visual enhancements into standard command-line tools, making the
-terminal environment more user-friendly and powerful.
+**BashStyle-NG** is a graphical utility for changing the look, feel, and
+behavior of `Bash`, `Readline`, `Vim`, `Nano`, and `Git`. It acts as a
+central hub to add advanced features, configuration and visual enhancements
+into standard command-line tools, making the terminal environment more
+user-friendly and powerful.
 
 While I'm not actively asking for donations, a tip is always welcome.
 
